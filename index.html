@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestro Pequeño Universo — YUNES ❤️ SHAKIRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Fondos animados -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+  <div id="floating-hearts-layer" aria-hidden="true"></div>
+
+  <!-- Navegación entre escenas -->
+  <nav id="scene-nav" class="scene-nav hidden" aria-label="Navegación de escenas">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">♥</button>
+    <ul id="nav-list">
+      <li><a href="#escena-1" data-scene="escena-1">Inicio</a></li>
+      <li><a href="#escena-2" data-scene="escena-2">Historia</a></li>
+      <li><a href="#escena-3" data-scene="escena-3">Recuerdos</a></li>
+      <li><a href="#escena-4" data-scene="escena-4">Razones</a></li>
+      <li><a href="#escena-5" data-scene="escena-5">Juego</a></li>
+      <li><a href="#escena-6" data-scene="escena-6">Carta</a></li>
+      <li><a href="#escena-7" data-scene="escena-7">2027</a></li>
+      <li><a href="#escena-8" data-scene="escena-8">Sueños</a></li>
+      <li><a href="#escena-9" data-scene="escena-9">Universo</a></li>
+    </ul>
+  </nav>
+
+  <!-- Reproductor de música flotante -->
+  <aside class="music-player" id="music-player" aria-label="Reproductor de nuestra canción">
+    <audio id="bg-music" preload="metadata" loop></audio>
+    <button id="music-toggle" class="music-btn" aria-label="Reproducir o pausar música" title="Reproducir / Pausar">
+      <span id="music-icon">▶</span>
+    </button>
+    <div class="music-info">
+      <span class="music-label">Nuestra canción</span>
+      <span class="music-title" id="music-title">3AM - Tú me encantas</span>
+      <div class="music-bars" id="music-bars" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="music-volume-wrap">
+      <label for="music-volume" class="sr-only">Volumen</label>
+      <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.65" />
+    </div>
+  </aside>
+
+  <!-- ESCENA 1: BIENVENIDA -->
+  <header id="escena-1" class="scene scene-hero active-scene">
+    <div class="moon-glow" aria-hidden="true"></div>
+    <div class="hero-content reveal">
+      <p class="eyebrow" id="hero-eyebrow"></p>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <div class="hero-lines" id="hero-lines"></div>
+      <button id="open-surprise-btn" class="btn-primary glow-btn">
+        Abrir mi sorpresa ❤️
+      </button>
+    </div>
+  </header>
+
+  <main id="experience-main" class="experience-locked">
+    <!-- ESCENA 2: NUESTRA HISTORIA -->
+    <section id="escena-2" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena II</span>
+          <h2>Nuestra Historia</h2>
+          <p class="date-badge" id="relationship-date-label"></p>
+        </div>
+
+        <div class="counter-card glass-card reveal">
+          <p class="counter-intro" id="story-quote"></p>
+          <div class="time-grid" id="together-counter">
+            <div class="time-box"><span id="together-days">0</span><small>Días</small></div>
+            <div class="time-box"><span id="together-hours">00</span><small>Horas</small></div>
+            <div class="time-box"><span id="together-minutes">00</span><small>Minutos</small></div>
+            <div class="time-box"><span id="together-seconds">00</span><small>Segundos</small></div>
+          </div>
+          <p class="counter-caption" id="counter-caption">sumando latidos juntos</p>
+        </div>
+
+        <div class="timeline" id="story-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ESCENA 3: NUESTROS RECUERDOS -->
+    <section id="escena-3" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena III</span>
+          <h2>Nuestros Recuerdos</h2>
+          <p class="section-subtitle">Cada foto guarda un instante que no cambiaría por nada.</p>
+        </div>
+
+        <div class="photo-gallery" id="photo-gallery"></div>
+
+        <article class="featured-memory glass-card reveal">
+          <div class="heart-divider" aria-hidden="true">❤️ ✨ ❤️</div>
+          <h3>Uno de mis recuerdos favoritos</h3>
+          <p id="featured-memory-text"></p>
+        </article>
+
+        <article class="aguadu-card glass-card reveal">
+          <div class="aguadu-badge">Nuestro lugar especial</div>
+          <h3 id="special-place-title">AGUADU ❤️</h3>
+          <p id="special-place-text"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESCENA 4: LAS MIL RAZONES -->
+    <section id="escena-4" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena IV</span>
+          <h2>Las Mil Razones por las que Te Quiero</h2>
+          <p class="section-subtitle">Pulsa cada corazón para descubrir un mensaje para ti.</p>
+        </div>
+
+        <div class="reasons-grid" id="reasons-grid"></div>
+
+        <div class="reason-display glass-card reveal" id="reason-display">
+          <span class="reason-counter" id="reason-counter">0 / 0 descubiertas</span>
+          <p id="reason-message">Toca cualquier corazón luminoso para leer tu primer mensaje ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 5: ¿CUÁNTO NOS CONOCEMOS? -->
+    <section id="escena-5" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena V</span>
+          <h2>¿Cuánto Nos Conocemos?</h2>
+          <p class="section-subtitle">Un pequeño juego hecho solo sobre nosotros dos.</p>
+        </div>
+
+        <div class="quiz-card glass-card reveal" id="quiz-container">
+          <div class="quiz-progress">
+            <span id="quiz-step-label">Pregunta 1</span>
+            <div class="progress-bar"><div id="quiz-progress-fill"></div></div>
+          </div>
+          <h3 id="quiz-question"></h3>
+          <div class="quiz-options" id="quiz-options"></div>
+          <p class="quiz-feedback" id="quiz-feedback"></p>
+          <button id="quiz-next-btn" class="btn-secondary hidden">Siguiente pregunta →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 6: UNA CARTA PARA TI -->
+    <section id="escena-6" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena VI</span>
+          <h2>Una Carta para Ti</h2>
+          <p class="section-subtitle">Pulsa el sobre para abrirla.</p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <button class="envelope" id="letter-envelope" aria-label="Abrir carta de Yunes para Shakira">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+              <span class="wax-seal">❤️</span>
+              <span class="envelope-to">Para: Mi niña hermosa</span>
+              <span class="envelope-from">De: Tu Ondongo</span>
+            </div>
+          </button>
+
+          <article class="letter-paper hidden" id="letter-paper">
+            <div class="letter-header">
+              <span class="letter-date">Nochevieja 2026 — 2027</span>
+              <h3>Para ti, SHAKIRA</h3>
+            </div>
+            <div class="letter-body" id="letter-typed-text"></div>
+            <div class="letter-actions">
+              <button id="letter-skip-btn" class="btn-ghost">Mostrar carta completa</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 7: DESPIDIENDO 2026 Y RECIBIENDO 2027 -->
+    <section id="escena-7" class="scene scene-nye">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena VII</span>
+          <h2>Despidiendo 2026 y Recibiendo 2027</h2>
+          <p class="nye-subtitle" id="nye-subtitle"></p>
+        </div>
+
+        <div class="nye-panel glass-card reveal">
+          <div class="digital-clock-wrap">
+            <span class="clock-label">Hora actual</span>
+            <div class="digital-clock" id="digital-clock">00:00:00</div>
+          </div>
+
+          <div id="nye-countdown-block">
+            <p class="countdown-label">Cuenta atrás para 2027</p>
+            <div class="time-grid nye-grid">
+              <div class="time-box gold"><span id="cd-days">00</span><small>Días</small></div>
+              <div class="time-box gold"><span id="cd-hours">00</span><small>Horas</small></div>
+              <div class="time-box gold"><span id="cd-minutes">00</span><small>Minutos</small></div>
+              <div class="time-box gold"><span id="cd-seconds">00</span><small>Segundos</small></div>
+            </div>
+          </div>
+
+          <div id="nye-celebration-block" class="hidden">
+            <div class="year-banner">✨ ¡FELIZ 2027! ✨</div>
+            <p class="nye-main-message" id="nye-main-message"></p>
+          </div>
+
+          <button id="launch-fireworks-btn" class="btn-primary gold-btn">
+            Lanzar fuegos artificiales ✨❤️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 8: TODO LO QUE QUIERO VIVIR CONTIGO -->
+    <section id="escena-8" class="scene">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="scene-tag">Escena VIII</span>
+          <h2>Todo lo que Quiero Vivir Contigo</h2>
+          <p class="section-subtitle">Mis tres grandes sueños para nuestro 2027.</p>
+        </div>
+
+        <div class="dreams-grid" id="dreams-grid"></div>
+      </div>
+    </section>
+
+    <!-- ESCENA 9: PARA SIEMPRE EN MI UNIVERSO -->
+    <section id="escena-9" class="scene scene-finale">
+      <div class="galaxy-aura" aria-hidden="true"></div>
+      <div class="container finale-content reveal">
+        <span class="scene-tag">Escena IX</span>
+        <h2>Para Siempre en Mi Universo</h2>
+        <div class="finale-lines" id="finale-lines"></div>
+        <p class="finale-signature" id="finale-signature"></p>
+        <button id="heart-rain-btn" class="btn-primary glow-btn">
+          Lluvia de corazones para ti ❤️
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

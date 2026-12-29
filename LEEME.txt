@@ -1,0 +1,20 @@
+NUESTRO PEQUEÑO UNIVERSO — YUNES ❤️ SHAKIRA
+
+PARA VER LA WEB:
+1. Descomprime este ZIP.
+2. Abre la carpeta nuestro-pequeno-universo-yunes-shakira.
+3. Haz doble clic en index.html.
+
+FOTOS INCLUIDAS:
+- assets/photos/recuerdo-noche.webp
+- assets/photos/recuerdo-playa.webp
+- assets/photos/recuerdo-juntos.webp
+
+MÚSICA INCLUIDA:
+- assets/music/cancion.mp3
+- El audio se ha extraído del vídeo MP4 que has enviado.
+
+NOTAS:
+- La música puede necesitar que pulses el botón de reproducción; los navegadores suelen bloquear el autoplay.
+- La web usa Google Fonts, por lo que necesita conexión a Internet para cargar esas tipografías.
+- El proyecto está organizado para abrirse directamente en el navegador o editarse en Dreamweaver.

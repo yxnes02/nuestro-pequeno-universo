@@ -1,0 +1,2 @@
+Coloca aquí el archivo MP3 de «3AM - Tú me encantas» y llámalo cancion.mp3.
+La ruta esperada es assets/music/cancion.mp3.

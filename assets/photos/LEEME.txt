@@ -1,0 +1,6 @@
+Coloca aquí vuestras fotos reales. El config.js espera estos nombres:
+- foto1.jpg
+- foto2.jpg
+- foto3.jpg
+
+Puedes usar otros nombres, pero tendrás que cambiar las rutas en js/config.js.
